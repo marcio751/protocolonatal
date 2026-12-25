@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Protocolo de Natal</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/telas.css">
+<link rel="stylesheet" href="css/missoes.css">
+<link rel="stylesheet" href="css/galeria.css">
+<link rel="stylesheet" href="css/final.css">
+</head>
+<body>
+<canvas id="neve" aria-hidden="true"></canvas>
+<audio id="musica-fundo" src="assets/audio/minha-musica.mp3" loop preload="none"></audio>
+<header>
+  <span id="estado">Sistema em espera</span>
+  <button id="som" aria-pressed="false">Som desligado</button>
+</header>
+<main>
+  <nav id="etapas" aria-label="Capítulos" hidden><button>Memórias</button><button>Coração Estrelado</button><button>Carta Final</button></nav>
+  <div class="palco">
+    <canvas id="quadro" role="button" tabindex="0" aria-label="A Noite Estrelada. Toque para iluminar o céu"></canvas>
+    <span id="energia">0%</span>
+  </div>
+  <section id="inicio" class="tela ativa">
+    <h1>Protocolo de Natal</h1>
+    <p id="saudacao"></p>
+    <button class="acao" id="iniciar">Iniciar protocolo</button>
+  </section>
+  <section id="boot" class="tela">
+    <ul id="log" aria-live="polite"></ul>
+    <div class="barra"><i id="progresso"></i></div>
+  </section>
+  <section id="auth" class="tela">
+    <h2>Autenticação necessária</h2>
+    <label for="senha">Digite a senha de acesso</label>
+    <input id="senha" type="password" autocomplete="off" autocapitalize="none">
+    <p id="retorno" aria-live="polite"></p>
+    <button class="acao" id="entrar">Liberar acesso</button>
+  </section>
+  <section id="m1" class="tela">
+    <h2>Memórias pintadas</h2>
+    <p id="contador"></p>
+    <p id="pergunta"></p>
+    <div id="opcoes"></div>
+    <p id="feedback" class="aviso" aria-live="polite"></p>
+    <button class="acao" id="seguir1" hidden></button>
+  </section>
+  <section id="m2" class="tela">
+    <h2>Coração Estrelado</h2>
+    <p>Há um coração escondido no céu. Toque num setor para rastrear o nosso amor.</p>
+    <div id="radar"></div>
+    <p id="sinal" class="aviso" aria-live="polite"></p>
+    <button class="acao" id="seguir2" hidden>Ir para a missão 3</button>
+  </section>
+  <section id="m3" class="tela">
+    <h2>Carta Final</h2>
+    <label for="senha3">Digite o código final</label>
+    <input id="senha3" type="password" autocomplete="off" autocapitalize="none">
+    <p id="retorno3" class="aviso" aria-live="polite"></p>
+    <button class="acao" id="acessar">Desbloquear</button>
+  </section>
+  <section id="liberado" class="tela">
+    <h2>Todas as missões concluídas</h2>
+    <p>Memórias desbloqueadas.</p>
+    <button class="acao" id="abrirFinal">Iniciar protocolo final</button>
+    <button class="acao" id="abrirGaleria">Abrir a galeria de memórias</button>
+    <button class="acao" id="reiniciar">Reiniciar protocolo</button>
+  </section>
+  <section id="galeria" class="tela">
+    <h2>GALERIA DE MEMÓRIAS</h2>
+    <p>Toque num arquivo para recuperar a memória.</p>
+    <div id="arquivos"></div>
+    <button class="acao" id="voltar">Voltar</button>
+  </section>
+  <section id="final" class="tela">
+    <ul id="diag" aria-live="polite"></ul>
+    <h2 id="revelacao"></h2>
+    <p id="carta"></p>
+    <p id="assinatura"></p>
+    <h1 id="feliz" hidden>Feliz Natal</h1>
+    <button id="pular" hidden>Mostrar texto completo</button>
+    <div id="depois" hidden><button class="acao" id="rever">Rever o final</button> <button class="acao" id="sair">Voltar</button></div>
+  </section>
+</main>
+<dialog id="visor" aria-labelledby="vTitulo">
+  <button id="fechar">Fechar</button>
+  <div id="vFoto"></div>
+  <h2 id="vTitulo"></h2>
+  <p id="vTexto"></p>
+  <div class="passos"><button id="anterior">Anterior</button><span id="vNumero"></span><button id="proxima">Próxima</button></div>
+</dialog>
+<script src="js/config.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/noite.js"></script>
+<script src="js/app.js"></script>
+<script src="js/missoes.js"></script>
+<script src="js/memorias.js"></script>
+<script src="js/galeria.js"></script>
+<script src="js/declaracao.js"></script>
+<script src="js/final.js"></script>
+</body>
+</html>

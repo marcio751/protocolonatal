@@ -1,0 +1,23 @@
+body[data-tela=galeria] .palco{display:none}
+body[data-tela=galeria] #galeria{width:min(100%,720px)}
+#arquivos{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px;width:100%}
+#arquivos button{position:relative;padding:8px;border:1px solid #4fe3ff77;background:#4fe3ff12;clip-path:polygon(0 0,70% 0,80% 10px,100% 10px,100% 100%,0 100%);padding-top:18px;animation:surgir .6s both;transition:transform .25s,background .25s}
+#arquivos button:hover{transform:translateY(-4px);background:#4fe3ff2e}
+#arquivos button:focus-visible{outline-offset:-4px}
+#arquivos small{display:block;margin-top:6px;font-size:.85rem}
+.moldura{position:relative;overflow:hidden;aspect-ratio:1;display:grid;place-items:center;color:var(--ciano);background:repeating-linear-gradient(0deg,#4fe3ff18 0 2px,transparent 2px 6px)}
+.moldura img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.moldura::after{content:"";position:absolute;left:0;right:0;height:30%;top:-30%;background:linear-gradient(transparent,#4fe3ff55,transparent)}
+button:hover .moldura::after,#visor[open] .moldura::after{animation:varrer 1.2s ease-out}
+#visor{margin:auto;width:min(92vw,520px);max-height:92dvh;overflow:auto;padding:16px;background:#0b0f15f2;color:var(--gelo);border:1px solid var(--ciano);text-align:center}
+#visor::backdrop{background:#000c}
+#visor[open]{animation:abrir .5s ease-out}
+#visor .moldura{aspect-ratio:auto;height:48dvh;margin:10px 0}
+#visor .moldura img{object-fit:contain}
+#vTitulo{color:var(--ouro)}
+#vTexto{margin:10px 0;white-space:pre-line}
+#visor button{padding:8px 14px;border:1px solid #4fe3ff77}
+#fechar{display:block;margin-left:auto}
+.passos{display:flex;justify-content:space-between;align-items:center}
+@keyframes varrer{to{top:100%}}
+@keyframes abrir{from{opacity:0;transform:scaleY(.03)}50%{opacity:1;transform:scaleY(.03)}}

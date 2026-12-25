@@ -1,0 +1,15 @@
+#quadro{transition:filter 2.5s}
+body[data-tela=final] #etapas{display:none}
+body[data-tela=final] .palco{width:min(60vw,30vh,280px)}
+body.dourado #quadro{filter:saturate(1.18) brightness(1.12) drop-shadow(0 0 24px var(--ouro))}
+body.dourado header{color:var(--ouro);border-color:#d4a24c55}
+#diag{list-style:none;color:var(--ciano)}
+#revelacao{color:var(--ouro);animation:surgir 1.5s}
+#carta{width:100%;max-width:34em;white-space:pre-wrap;font-size:1.15rem;line-height:1.8;text-align:left}
+#assinatura{align-self:flex-end;color:var(--ouro)}
+#feliz{font-size:clamp(2.4rem,12vw,4.5rem);color:var(--ouro);text-shadow:0 0 18px var(--vermelho),0 0 36px var(--ouro);animation:surgir 2s}
+#pular{border:0;text-decoration:underline;padding:8px}
+.luz{position:fixed;width:9px;height:9px;border-radius:50%;pointer-events:none;background:currentColor;box-shadow:0 0 14px 4px currentColor;animation:piscar 1.6s ease-in-out infinite alternate}
+.brilho{position:fixed;bottom:-20px;pointer-events:none;animation:subir linear infinite}
+@keyframes piscar{to{opacity:.2}}
+@keyframes subir{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}

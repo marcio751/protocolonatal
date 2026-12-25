@@ -1,0 +1,22 @@
+[hidden]{display:none!important}
+.com-missoes .palco{width:min(42vw,22vh,200px)}
+#etapas{display:flex;gap:6px;width:min(100%,480px)}
+#etapas button{flex:1;padding:8px 4px;border:0;border-top:4px solid #4fe3ff55;font-size:.8rem}
+#etapas button.feita{border-color:var(--ouro);color:var(--ouro)}
+#etapas button.atual{background:#4fe3ff22}
+#etapas button:disabled{opacity:.4;cursor:default}
+#opcoes{display:grid;gap:8px;width:100%}
+#opcoes button{padding:12px;border:1px solid #4fe3ff88;background:#4fe3ff10}
+#opcoes .certa{border-color:var(--ouro);background:#d4a24c44}
+#opcoes .errada{border-color:var(--vermelho);background:#b3121f55;animation:tremer .35s}
+.aviso{min-height:1.5em;color:var(--ouro)}
+#radar{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;width:min(100%,300px)}
+#radar button{aspect-ratio:1;border:1px solid #4fe3ff55;font-size:1.4rem;transition:background .3s}
+#radar .frio{background:#4fe3ff22}
+#radar .morno{background:#d4a24c66}
+#radar .quente{background:#b3121faa}
+#radar .achado{background:var(--vermelho);border-color:var(--ouro);animation:bater .8s infinite}
+.faisca{position:fixed;left:50%;top:45%;color:var(--ouro);font-size:1.4rem;pointer-events:none;animation:explodir 1.2s ease-out forwards}
+@keyframes explodir{to{transform:translate(var(--x),var(--y)) rotate(200deg);opacity:0}}
+@keyframes bater{50%{transform:scale(1.18)}}
+@keyframes tremer{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}

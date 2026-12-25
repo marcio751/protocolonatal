@@ -1,0 +1,17 @@
+#neve{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+header{position:relative;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:calc(14px + env(safe-area-inset-top)) 18px 12px;border-bottom:1px solid #4fe3ff33;color:var(--ciano)}
+#som{border:1px solid #4fe3ff66;padding:8px 12px}
+main{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:16px 18px calc(24px + env(safe-area-inset-bottom));text-align:center}
+.palco{position:relative;width:min(84vw,46vh,420px);aspect-ratio:1;transition:transform .2s ease-out}
+.palco::after{content:"";position:absolute;inset:-4%;border:1px solid #4fe3ff44;border-radius:50%;border-left-color:transparent;border-right-color:transparent;pointer-events:none;animation:giro 18s linear infinite}
+#quadro{width:100%;height:100%;cursor:pointer;border-radius:50%;box-shadow:0 0 28px #397fa766}
+#energia{position:absolute;bottom:13%;left:0;right:0;color:var(--ouro);pointer-events:none}
+.tela{display:none;width:min(100%,480px);min-height:200px;flex-direction:column;align-items:center;gap:12px}
+.tela.ativa{display:flex;animation:surgir .6s ease}
+#log{list-style:none;width:100%;height:160px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;text-align:left;color:var(--ciano);border-left:2px solid var(--ciano);padding-left:12px;background:linear-gradient(90deg,#4fe3ff14,transparent)}
+.barra{width:100%;height:6px;background:#4fe3ff22}
+#progresso{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--vermelho),var(--ouro));transition:width .5s}
+#retorno{min-height:1.5em;color:var(--ouro)}
+@keyframes surgir{from{opacity:0;filter:blur(8px)}}
+@keyframes giro{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
